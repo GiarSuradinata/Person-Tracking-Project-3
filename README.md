@@ -1,173 +1,133 @@
 # Person-Tracking-Project-3
 Pembelajaran deteksi objek dengan menggunakan YOLO
-Latar Belakang
+
+## 📌 Latar Belakang
 
 Human tracking memiliki peran penting dalam berbagai aplikasi, seperti:
 
-Sistem surveillance dan crowd monitoring
+- 🛡️ Sistem surveillance dan **crowd monitoring**
+- 🤖 **Smart environment** dan robotika
+- 🧠 Analisis perilaku dan aktivitas manusia
 
-Smart environment dan robotika
+Metode tradisional sering mengalami kendala, antara lain:
+- Background yang kompleks
+- Occlusion (objek saling menutupi)
+- Keterbatasan performa real-time
 
-Analisis perilaku dan aktivitas manusia
+Dengan menggunakan **Deep Learning**, khususnya **YOLO dan Faster R-CNN**, sistem dapat melakukan deteksi manusia secara lebih akurat dan efisien sehingga cocok untuk kebutuhan tracking.
 
-Metode tradisional sering mengalami kendala pada:
+---
 
-Background yang kompleks
+## 🎯 Tujuan Project
 
-Occlusion (objek saling menutupi)
+Tujuan utama dari project ini adalah:
 
-Keterbatasan performa real-time
+- 👤 Mendeteksi objek **manusia (person)** pada gambar dan video
+- 🔄 Melakukan **tracking pergerakan manusia antar frame**
+- 📊 Membandingkan performa beberapa model deteksi, yaitu:
+  - YOLOv8n
+  - YOLOv8m
 
-Dengan menggunakan deep learning, khususnya YOLO dan Faster R-CNN, sistem dapat melakukan deteksi manusia secara cepat dan akurat, sehingga cocok untuk kebutuhan tracking.
+---
 
-Tujuan
+## 🧠 Metode yang Digunakan
 
-Mendeteksi objek manusia (person) pada gambar dan video
+Pipeline utama dalam project ini meliputi:
 
-Melakukan tracking pergerakan manusia antar frame
+1. **Object Detection**
+   - Menggunakan model YOLO untuk mendeteksi manusia
+2. **Tracking Antar Frame**
+   - Menghubungkan hasil deteksi antar frame video
+3. **Evaluasi Model**
+   - Membandingkan akurasi dan performa beberapa varian YOLO
 
-Membandingkan performa beberapa model:
+---
 
-YOLOv8n
+## 🗂 Dataset
 
-YOLOv8m
+Dataset yang digunakan berupa:
+- Gambar dan video berisi aktivitas manusia
+- Label objek **person** dalam format bounding box (YOLO format)
 
-YOLOv9
+Dataset telah melalui proses:
+- ✅ Verifikasi label
+- 🔄 Augmentasi data
+- 📐 Penyesuaian resolusi input
 
-Mengevaluasi hasil menggunakan metrik evaluasi standar object detection
+---
 
-Dataset
+## ⚙️ Model & Training
 
-Project ini menggunakan dua jenis dataset:
+Model yang digunakan dalam eksperimen:
 
-Dataset 1 (Public Dataset)
+- 🔹 YOLOv8n (ringan & cepat)
+- 🔹 YOLOv8m (lebih akurat dengan trade-off performa)
 
-Sumber: Roboflow – People Detection
+Parameter umum:
+- Image size: 640 × 640
+- Framework: **Ultralytics YOLO**
+- Backend: PyTorch
+- Training dilakukan secara offline
 
-Jumlah data:
+---
 
-Train: 15.210 images
+## 📊 Evaluasi
 
-Validation: 1.431 images
+Evaluasi performa model dilakukan menggunakan metrik:
 
-Test: 760 images
+- 📈 Precision
+- 📉 Recall
+- 📦 mAP@50
+- 📦 mAP@50–95
 
-Augmentasi data:
+Hasil evaluasi digunakan untuk:
+- Menilai kualitas deteksi manusia
+- Membandingkan kelebihan dan kekurangan masing-masing model
 
-Horizontal flip
+---
 
-Crop & zoom
-
-Grayscale
-
-Hue, saturation, brightness, exposure
-
-Blur & noise
-
-Mosaic augmentation
-
-Dataset 2 (Custom Dataset)
-
-Dataset khusus untuk person tracking
-
-Augmentasi serupa dengan dataset publik
-
-Label telah diverifikasi dalam format YOLO
-
-Data Preprocessing
-
-Tahapan preprocessing yang dilakukan:
-
-Verifikasi label untuk memastikan tidak ada duplikasi
-
-Normalisasi path agar kompatibel lintas OS
-
-Augmentasi data menggunakan Roboflow
-
-Caching dataset untuk mempercepat proses training
-
-Model dan Training
-
-Model yang digunakan dalam project ini:
-
-YOLOv8n
-
-YOLOv8m
-
-YOLOv9
-
-Parameter training utama:
-
-Image size: 640 × 640
-
-Batch size: 32
-
-Epochs: 50
-
-Optimizer: AdamW
-
-Framework: Ultralytics YOLO
-
-Evaluasi Model
-
-Evaluasi dilakukan menggunakan metrik:
-
-Precision
-
-Recall
-
-mAP@50
-
-mAP@50–95
-
-Hasil menunjukkan bahwa:
-
-YOLOv8n memiliki kecepatan inference paling cepat
-
-YOLOv8m memberikan keseimbangan antara akurasi dan performa
-
-YOLOv9 menunjukkan performa deteksi yang lebih stabil pada kondisi kompleks
-
-Hasil
+## 🖼️ Hasil
 
 Sistem mampu:
+- Mendeteksi manusia secara konsisten
+- Menjaga identitas objek antar frame
+- Berfungsi pada berbagai kondisi scene dan pencahayaan
 
-Mendeteksi manusia secara akurat
+Hasil divisualisasikan dalam bentuk:
+- Bounding box pada video
+- Tracking ID untuk setiap individu
 
-Menjaga identitas objek antar frame (tracking)
+---
 
-Bekerja pada berbagai kondisi pencahayaan dan kepadatan objek
+## ✅ Kesimpulan
 
-Visualisasi hasil ditampilkan dalam bentuk bounding box pada video dan gambar.
+- YOLO efektif digunakan untuk **human detection dan tracking**
+- Model ringan seperti YOLOv8n cocok untuk kebutuhan cepat
+- Model yang lebih besar (YOLOv8m) memberikan akurasi lebih baik
+- Deep learning memberikan peningkatan signifikan dibanding metode tradisional
 
-Kesimpulan
+---
 
-Model YOLO efektif digunakan untuk human detection dan tracking
+## 🚀 Pengembangan Selanjutnya
 
-Deep learning memberikan peningkatan signifikan dibanding metode tradisional
+Beberapa pengembangan yang dapat dilakukan:
+- 🔄 Integrasi algoritma tracking khusus (SORT / DeepSORT)
+- 🎥 Optimasi untuk real-time inference
+- 🧠 Penggunaan re-identification (ReID)
+- 📡 Implementasi multi-camera tracking
 
-Sistem ini cocok untuk aplikasi surveillance dan monitoring
+---
 
-Future Work
+## 📌 Catatan
 
-Beberapa pengembangan yang dapat dilakukan ke depannya:
+Project ini dibuat sebagai bagian dari **tugas Computer Vision / Bootcamp**,  
+dengan fokus pada pemahaman **object detection dan tracking berbasis deep learning**.
 
-Menggunakan dataset yang lebih beragam
+---
 
-Integrasi algoritma tracking khusus (SORT / DeepSORT)
+## 🧰 Tools & Library
 
-Optimasi untuk real-time inference
-
-Implementasi multi-camera tracking
-
-Tools & Library
-
-Python
-
-Ultralytics YOLO
-
-OpenCV
-
-Roboflow
-
-PyTorch
+- Python
+- Ultralytics YOLO
+- OpenCV
+- PyTorch
